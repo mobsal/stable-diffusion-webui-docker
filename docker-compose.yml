@@ -1,0 +1,25 @@
+services:
+  stable-diffusion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stable-diffusion-webui
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./config/models:/app/models/Stable-diffusion
+      - ./config/vae:/app/models/VAE
+      - ./config/lora:/app/models/Lora
+      - ./outputs:/app/outputs
+    environment:
+      - STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+      - STABLE_DIFFUSION_XL_REPO=https://github.com/w-e-w/generative-models.git
+      - COMMANDLINE_ARGS=--listen --skip-torch-cuda-test --no-half --port 7860
+    restart: unless-stopped
+    # For WSL2 backend, allocate reasonable memory
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G

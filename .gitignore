@@ -1,0 +1,16 @@
+# Ignore model files (too large for git)
+config/models/*.safetensors
+config/models/*.ckpt
+config/models/*.pt
+config/models/*.pth
+
+# Outputs
+outputs/
+
+# Build artifacts
+build.log
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
